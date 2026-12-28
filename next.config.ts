@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/", destination: "/it", permanent: false }];
   },
+  // Vercel added this one by itself.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "Strict-Transport-Security", value: "max-age=63072000" }],
+      },
+    ];
+  },
   images: {
     // Photography is imported statically, so only the output formats matter here.
     formats: ["image/avif", "image/webp"],

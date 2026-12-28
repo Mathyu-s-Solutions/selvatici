@@ -105,7 +105,7 @@ export default async function RootLayout({ children, params }: LayoutProps) {
         {children}
         <StructuredData content={content} locale={lang} />
         <MotionRuntime reduceMotion={siteConfig.reduceMotion} />
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

@@ -82,11 +82,15 @@ id. It resolves at **build** time, in this order:
    on the first build after one is attached — no code change.**
 3. `VERCEL_URL` if system env vars are switched off in the project (logs a
    warning: that URL is per-deployment, so fix the setting).
-4. `http://localhost:3000` for local builds.
+4. `PRODUCTION_URL` in `lib/site-config.ts` for any other production build: the
+   one for Cloudflare Workers (`pnpm cf:deploy`, see `wrangler.jsonc`), where
+   nothing tells the build its domain. Change it there when the domain changes.
+5. `http://localhost:3000` in development.
 
 Not the request host, for two reasons: the pages are prerendered, so there is no
 request to read; and every preview deployment would declare itself canonical and
 compete with production. Instead previews are shut out — `VERCEL_ENV=preview`
+(or a Workers Build of a branch other than `main`)
 emits `noindex, nofollow` and a `Disallow: /` robots.txt, while their canonical
 still points at production.
 

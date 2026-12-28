@@ -1,3 +1,6 @@
+/** Where the site lives on Cloudflare. Change it here the day it gets its own domain. */
+const PRODUCTION_URL = "https://selvatici.mathyusolutions.com";
+
 /**
  * Brand-level configuration. Mirrors the props the design prototype exposed:
  * `accentColor`, `language` (see `defaultLocale` in lib/i18n.ts) and `reduceMotion`.
@@ -64,6 +67,9 @@ function resolveSiteUrl(): string {
     return `https://${process.env.VERCEL_URL}`;
   }
 
+  // Any other production build is the one for Cloudflare.
+  if (process.env.NODE_ENV === "production") return PRODUCTION_URL;
+
   return "http://localhost:3000";
 }
 
@@ -74,4 +80,6 @@ function resolveSiteUrl(): string {
  */
 export const isIndexable =
   process.env.VERCEL_ENV !== "preview" &&
-  process.env.VERCEL_ENV !== "development";
+  process.env.VERCEL_ENV !== "development" &&
+  // Workers Builds: only `main` is the published site.
+  (process.env.WORKERS_CI_BRANCH ?? "main") === "main";
